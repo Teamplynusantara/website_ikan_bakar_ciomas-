@@ -18,30 +18,30 @@ const heroData = {
   titleA: 'Ikan Bakar &ldquo;Segar 99&rdquo;',
   titleB: 'Setiap Hari.',
   description:
-    'Dibakar di atas api dengan bumbu rempah khas Nusantara. Pilih gurame, mujaer, kakap, atau kerapu favoritmu. Level pedas bebas request.',
+    'Warung ikan bakar segar di Ciomas, Bogor. Dibakar di atas api dengan bumbu rempah khas Nusantara. Pilih gurame, mujaer, kakap, kerapu, bawal, kembung, kuwe, atau mujair favoritmu. Level pedas bebas request. Pesan via WhatsApp, GoFood, GrabFood, atau ShopeeFood.',
   image: 'asset/ikan-gurame-bakar.jpg',
 };
 
 const tutorialData = [
   {
     title: 'Pilih Menu',
-    desc: 'Telusuri katalog, klik card ikan untuk mengatur jumlah porsi yang mau dibakar.',
+    desc: 'Telusuri katalog ikan bakar segar, klik card ikan untuk mengatur jumlah porsi yang mau dibakar.',
   },
   {
     title: 'Checkout via WhatsApp',
-    desc: 'Tekan "Checkout via WhatsApp" di keranjang. Rincian pesanan terkirim otomatis ke nomor warung.',
+    desc: 'Tekan "Checkout via WhatsApp" di keranjang. Rincian pesanan ikan bakar terkirim otomatis ke nomor warung.',
   },
   {
     title: 'Konfirmasi Warung',
-    desc: 'Tunggu balasan WhatsApp dari warung untuk konfirmasi ketersediaan ikan dan detail pesanan.',
+    desc: 'Tunggu balasan WhatsApp dari warung untuk konfirmasi ketersediaan ikan bakar dan detail pesanan.',
   },
   {
     title: 'Pesan GoSend / Kurir',
-    desc: 'Kami melayani ambil di tempat. Pesan GoSend Instant, GrabExpress, atau kurir lain dengan titik jemput alamat warung di atas.',
+    desc: 'Kami melayani ambil di tempat ikan bakar Ciomas. Pesan GoSend Instant, GrabExpress, atau kurir lain dengan titik jemput alamat warung di atas.',
   },
   {
     title: 'Terima & Nikmati',
-    desc: 'Kurir akan menjemput pesanan ke warung. Sajikan ikan bakar selagi hangat!',
+    desc: 'Kurir akan menjemput pesanan ikan bakar ke warung. Sajikan ikan bakar segar selagi hangat!',
   },
 ];
 
@@ -58,7 +58,7 @@ const locationData = {
   hours: { open: '08:00', close: '18:00', label: 'Buka setiap hari · 08.00-18.00 WIB' },
   phone: '0812-9433-3260',
   whatsapp: '6281294333260',
-  note: 'Klik "Petunjuk Arah" untuk rute tercepat dari lokasimu.',
+  note: 'Klik "Petunjuk Arah" untuk rute tercepat dari lokasimu. Warung ikan bakar segar Ciomas Bogor buka setiap hari.',
   query: 'Ikan Bakar Segar Ciomas, Jl. Cemara VIII, Ciomas, Bogor',
 };
 
@@ -377,7 +377,7 @@ function cardHTML(p) {
   return `
   <article class="card${soldOut ? ' card--soldout' : ''}" tabindex="0" role="button" aria-label="Lihat ${p.name}${soldOut ? ' (habis hari ini)' : ''}" data-product="${p.id}" aria-disabled="${soldOut}">
     <div class="card__media is-loading">
-      <img class="card__img" src="${p.image}" alt="${p.name}, ikan bakar segar di Ciomas, Bogor" width="420" height="560" loading="lazy" decoding="async" onload="this.parentElement.classList.remove('is-loading')" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
+      <img class="card__img" src="${p.image}" alt="${p.name} - ikan bakar segar Ciomas Bogor, dibakar dadakan bumbu rempah Nusantara" width="420" height="560" loading="lazy" decoding="async" onload="this.parentElement.classList.remove('is-loading')" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
       ${soldOut ? `<span class="card__fav card__fav--soldout">Habis</span>` : ''}
     </div>
     <div class="card__body">
@@ -480,7 +480,7 @@ function openModal(productId) {
   const img = $('#modalImg');
   img.hidden = false;
   img.src = p.image;
-  img.alt = p.name;
+  img.alt = `${p.name} - ikan bakar segar Ciomas Bogor, dibakar dadakan bumbu rempah Nusantara`;
   img.onerror = function () {
     this.onerror = null;
     this.src = FALLBACK_IMG;
@@ -537,7 +537,7 @@ function renderCart() {
       if (!p) return '';
       return `
       <div class="cart-item">
-        <img class="cart-item__img" src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
+        <img class="cart-item__img" src="${p.image}" alt="${p.name} - ikan bakar segar Ciomas Bogor" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
         <div class="cart-item__info">
           <p class="cart-item__name">${p.name}</p>
           <p class="cart-item__qtytext">${item.qty} ekor</p>
