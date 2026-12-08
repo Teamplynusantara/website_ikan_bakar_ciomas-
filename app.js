@@ -6,21 +6,13 @@
    kontainer kosong, semua DOM di-render dari sini.
    ============================================================ */
 
-const FALLBACK_IMG = 'asset/ikan-gurame-bakar.jpg';
+const FALLBACK_IMG = 'asset/ikan-gurame-bakar.webp';
 
 const categoriesData = [
   { id: 'semua', label: 'Semua' },
   { id: 'air-tawar', label: 'Ikan Bakar Air Tawar' },
   { id: 'laut', label: 'Ikan Bakar Laut' },
 ];
-
-const heroData = {
-  titleA: 'Ikan Bakar &ldquo;Segar 99&rdquo;',
-  titleB: 'Setiap Hari.',
-  description:
-    'Warung ikan bakar segar di Ciomas, Bogor. Dibakar di atas api dengan bumbu rempah khas Nusantara. Pilih gurame, mujaer, kakap, kerapu, bawal, kembung, kuwe, atau mujair favoritmu. Level pedas bebas request. Pesan via WhatsApp, GoFood, GrabFood, atau ShopeeFood.',
-  image: 'asset/ikan-gurame-bakar.jpg',
-};
 
 const tutorialData = [
   {
@@ -76,67 +68,67 @@ const menuIkanBakarData = [
   {
     id: 'g-gurame', name: 'Gurame Goreng', category: 'air-tawar',
     spiceTag: 'Bumbu Kecap',
-    image: 'asset/ikan-gurame-bakar.jpg',
+    image: 'asset/ikan-gurame-bakar.webp',
     description: 'Gurame utuh dibakar dengan olesan bumbu kecap gurih yang dikaramelisasi di atas api. Disajikan dengan sambal dabu-dabu, sambal merah, timun, dan kemangi segar.',
   },
   {
     id: 'g-gurame-mp', name: 'Ikan Gurame Bakar Manis Pedas', category: 'air-tawar',
     spiceTag: 'Bumbu Manis Pedas',
-    image: 'asset/ikan-gurame-bakar-manis-pedas.jpg',
+    image: 'asset/ikan-gurame-bakar-manis-pedas.webp',
     description: 'Gurame utuh berbalut bumbu manis pedas yang meresap hingga ke daging. Dilengkapi mangkok tiga sekat berisi sambal dabu-dabu, sambal kecap, dan sambal terasi plus lalapan.',
   },
   {
     id: 'g-mujaer', name: 'Ikan Mujaer Bakar Manis Pedas', category: 'air-tawar',
     spiceTag: 'Bumbu Manis Pedas',
-    image: 'asset/ikan-mujaer-bakar-manis-pedas.jpg',
+    image: 'asset/ikan-mujaer-bakar-manis-pedas.webp',
     description: 'Mujaer segar berbalut bumbu manis pedas yang meresap hingga ke daging. Disajikan dengan mangkok tiga sekat berisi sambal dabu-dabu, sambal kecap, dan sambal terasi.',
   },
   {
     id: 'g-mujair', name: 'Ikan Mujair Bakar', category: 'air-tawar',
     spiceTag: 'Bumbu Kecap',
-    image: 'asset/ikan-mujair-bakar.jpg',
+    image: 'asset/ikan-mujair-bakar.webp',
     description: 'Mujair dibakar dengan bumbu kecap hitam mengilap yang lengket manis di kulitnya. Cocok pencinta ikan gurih-gelap, disajikan dengan sambal dabu-dabu, timun, kemangi, dan jeruk nipis.',
   },
   {
     id: 'g-mujair-goreng', name: 'Ikan Mujair Goreng', category: 'air-tawar',
     spiceTag: 'Bumbu Ungkep',
-    image: 'asset/ikan-mujair-goreng.jpg',
+    image: 'asset/ikan-mujair-goreng.webp',
     description: 'Mujair digoreng garing renyah sampai tulangnya ikut renyah. Disajikan dengan sambal dabu-dabu, sambal merah, irisan timun, kemangi, dan jeruk nipis.',
   },
   {
     id: 'l-bawal', name: 'Bawal Laut Bakar Manis Pedas', category: 'laut',
     spiceTag: 'Bumbu Manis Pedas',
-    image: 'asset/bawal-laut-bakar-manis-pedas.jpg',
+    image: 'asset/bawal-laut-bakar-manis-pedas.webp',
     description: 'Bawal pipih berdaging tebal dengan olesan bumbu manis pedas yang garing karamel. Disertai lalapan segar, sambal dabu-dabu, sambal terasi, dan jeruk nipis.',
   },
   {
     id: 'l-kembung', name: 'Kembung Bakar', category: 'laut',
     spiceTag: 'Bumbu Kecap',
-    image: 'asset/ikan-kembung-bakar.jpg',
+    image: 'asset/ikan-kembung-bakar.webp',
     description: 'Kembung segar dibakar bumbu kecap dengan aroma bakaran yang wangi. Dagingnya padat dan manis, disajikan dengan sambal dabu-dabu, timun, selada, dan jeruk nipis.',
   },
   {
     id: 'l-ikuwe', name: 'Ikan Kuwe Bakar', category: 'laut',
     spiceTag: 'Bumbu Kecap',
-    image: 'asset/ikan-kuwe-bakar.jpg',
+    image: 'asset/ikan-kuwe-bakar.webp',
     description: 'Kuwe hasil tangkapan nelayan dibakar dengan olesan kecap gurih. Dagingnya padat dan manis, disajikan dengan sambal dabu-dabu, sambal merah, kemangi, dan timun segar.',
   },
   {
     id: 'l-kuwe-mp', name: 'Kuwe Bakar Pedas Manis', category: 'laut',
     spiceTag: 'Bumbu Manis Pedas',
-    image: 'asset/kuwe-bakar-pedas-manis.jpg',
+    image: 'asset/kuwe-bakar-pedas-manis.webp',
     description: 'Kuwe pipih berbumbu manis pedas dengan lapisan karamel yang gurih. Dilengkapi sambal dabu-dabu, sambal merah, selada, timun, dan jeruk nipis.',
   },
   {
     id: 'l-kakap', name: 'Kakap Bakar', category: 'laut',
     spiceTag: 'Bumbu Bakar Original',
-    image: 'asset/kakap-original.jpg',
+    image: 'asset/kakap-original.webp',
     description: 'Kakap dibakar polos di atas api tanpa baluran bumbu tebal, jadi rasa manis alami dagingnya yang menonjol. Disajikan dengan sambal bawang, sambal dabu-dabu, timun, kemangi, dan jeruk nipis.',
   },
   {
     id: 'l-kerapu', name: 'Ikan Kerapu Bakar Manis Pedas', category: 'laut',
     spiceTag: 'Bumbu Manis Pedas',
-    image: 'asset/ikan-kerapu-bakar-manis-pedas.jpg',
+    image: 'asset/ikan-kerapu-bakar-manis-pedas.webp',
     description: 'Kerapu berdaging kenyal juicy dengan baluran bumbu pekat manis pedas. Disajikan mewah dengan dua mangkok sambal: terasi dan dabu-dabu segar.',
   },
 ];
@@ -240,21 +232,9 @@ function showToast(message) {
   }, 2200);
 }
 
-/* ---------------- Render: hero ---------------- */
-/* Hero kini banner full-width: foto jadi background (lihat .hero di CSS),
-   teks ditumpuk di area kiri. Tanpa tombol WhatsApp di hero — pesanan lewat
-   header, badge platform, dan checkout keranjang. */
-function renderHero() {
-  const hero = $('#heroSection');
-  hero.innerHTML = `
-    <div class="hero__content">
-      <p class="hero__eyebrow">Ikan Bakar Dadakan &middot; Ciomas, Bogor</p>
-      <h1 class="hero__title">${heroData.titleA} <em>${heroData.titleB}</em></h1>
-      <p class="hero__desc">${heroData.description}</p>
-      <p class="hero__status${isOpenNow() ? '' : ' hero__status--closed'}" id="heroStatus"><span class="hero__dot" aria-hidden="true"></span>${openStatusText()}</p>
-    </div>`;
-  startStatusTicker();
-}
+/* ---------------- Status hero ---------------- */
+/* Markup hero ada di index.html supaya gambar LCP tidak menunggu JavaScript.
+   Di sini hanya status buka/tutup yang diperbarui. */
 
 /* Status buka/tutup dirender ulang tiap 30 detik supaya dot & teks ikut
    berubah saat warung buka/tutup walau halaman dibiarkan terbuka. */
@@ -377,7 +357,7 @@ function cardHTML(p) {
   return `
   <article class="card${soldOut ? ' card--soldout' : ''}" tabindex="0" role="button" aria-label="Lihat ${p.name}${soldOut ? ' (habis hari ini)' : ''}" data-product="${p.id}" aria-disabled="${soldOut}">
     <div class="card__media is-loading">
-      <img class="card__img" src="${p.image}" alt="${p.name} - ikan bakar segar Ciomas Bogor, dibakar dadakan bumbu rempah Nusantara" width="420" height="560" loading="lazy" decoding="async" onload="this.parentElement.classList.remove('is-loading')" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
+      <img class="card__img" src="${p.image}" alt="${p.name} - ikan bakar segar Ciomas Bogor, dibakar dadakan bumbu rempah Nusantara" width="450" height="600" loading="lazy" decoding="async" onload="this.parentElement.classList.remove('is-loading')" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
       ${soldOut ? `<span class="card__fav card__fav--soldout">Habis</span>` : ''}
     </div>
     <div class="card__body">
@@ -537,7 +517,7 @@ function renderCart() {
       if (!p) return '';
       return `
       <div class="cart-item">
-        <img class="cart-item__img" src="${p.image}" alt="${p.name} - ikan bakar segar Ciomas Bogor" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
+        <img class="cart-item__img" src="${p.image}" alt="${p.name} - ikan bakar segar Ciomas Bogor" width="62" height="62" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
         <div class="cart-item__info">
           <p class="cart-item__name">${p.name}</p>
           <p class="cart-item__qtytext">${item.qty} ekor</p>
@@ -730,21 +710,53 @@ function bindEvents() {
   /* Nav sticky dapat bayangan saat halaman di-scroll (kelas .header--scrolled).
      Tinggi header juga dipublikasikan ke CSS (--header-h) supaya filter
      kategori sticky selalu menempel tepat di bawah header, termasuk di HP
-     saat baris search ikut tampil. */
+     saat baris search ikut tampil.
+
+     Semua pembacaan geometri dipisah dari penulisan style: scroll hanya
+     menjadwalkan satu frame, dan ResizeObserver mengirim ukuran header tanpa
+     memaksa browser menghitung layout ulang. */
   const stickyHeader = $('#topHeader');
   if (stickyHeader) {
-    const syncHeaderShadow = () => stickyHeader.classList.toggle('header--scrolled', window.scrollY > 8);
-    window.addEventListener('scroll', syncHeaderShadow, { passive: true });
+    let shadowFrame = 0;
+    const syncHeaderShadow = () => {
+      shadowFrame = 0;
+      stickyHeader.classList.toggle('header--scrolled', window.scrollY > 8);
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!shadowFrame) shadowFrame = requestAnimationFrame(syncHeaderShadow);
+      },
+      { passive: true },
+    );
     syncHeaderShadow();
 
-    const syncHeaderHeight = () => {
-      document.documentElement.style.setProperty('--header-h', `${stickyHeader.offsetHeight}px`);
+    const setHeaderHeight = (height) => {
+      if (Number.isFinite(height)) {
+        document.documentElement.style.setProperty('--header-h', `${height}px`);
+      }
     };
-    syncHeaderHeight();
-    window.addEventListener('resize', syncHeaderHeight);
-    window.addEventListener('load', syncHeaderHeight);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(syncHeaderHeight).catch(() => {});
+
+    if ('ResizeObserver' in window) {
+      let heightFrame = 0;
+      let pendingHeight = 0;
+      const headerObserver = new ResizeObserver((entries) => {
+        const entry = entries[entries.length - 1];
+        const box = entry.borderBoxSize;
+        pendingHeight = box
+          ? (Array.isArray(box) ? box[0].blockSize : box.blockSize)
+          : entry.contentRect.height;
+        if (heightFrame) return;
+        heightFrame = requestAnimationFrame(() => {
+          heightFrame = 0;
+          setHeaderHeight(pendingHeight);
+        });
+      });
+      headerObserver.observe(stickyHeader);
+    } else {
+      requestAnimationFrame(() => {
+        setHeaderHeight(stickyHeader.getBoundingClientRect().height);
+      });
     }
   }
 
@@ -758,18 +770,15 @@ function bindEvents() {
 
 /* ---------------- Init ---------------- */
 function init() {
-  const loading = $('#loadingState');
   const errorBox = $('#errorState');
   const show = (el, visible) => { if (el) el.hidden = !visible; };
-  show(loading, true);
+
   try {
     bindEvents();
     syncStaticWaLinks();
-    renderHero();
+    startStatusTicker();
     renderCategories();
     renderCatalog();
-    renderLocation();
-    renderTutorial();
     renderCart();
     show(errorBox, false);
   } catch (err) {
@@ -778,19 +787,31 @@ function init() {
     const empty = $('#emptyState');
     if (empty) empty.hidden = true;
     show(errorBox, true);
-  } finally {
-    show(loading, false);
   }
+
+  /* Bagian di bawah lipatan dirender setelah frame pertama supaya tidak
+     berebut main thread dengan hero dan katalog. */
+  const renderSecondary = () => {
+    try {
+      renderLocation();
+      renderTutorial();
+    } catch (err) {
+      // Konten statis di index.html tetap menjadi fallback.
+    }
+  };
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(renderSecondary, { timeout: 1500 });
+  } else {
+    setTimeout(renderSecondary, 120);
+  }
+
   const retry = $('#errorRetry');
   if (retry) retry.addEventListener('click', () => {
     show(errorBox, false);
-    show(loading, true);
     try {
       renderCatalog();
     } catch (err) {
       show(errorBox, true);
-    } finally {
-      show(loading, false);
     }
   });
 }

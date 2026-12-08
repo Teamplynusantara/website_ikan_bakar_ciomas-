@@ -1,0 +1,18 @@
+{
+  "name": "ikan-bakar-segar-ciomas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static catalog site for Ikan Bakar Segar 99 Ciomas. Dev tooling only, no runtime dependency.",
+  "scripts": {
+    "start": "node scripts/preview-server.mjs",
+    "images": "node scripts/optimize-images.mjs",
+    "build": "node scripts/build.mjs",
+    "build:all": "npm run images && npm run build"
+  },
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "sharp": "^0.34.5",
+    "terser": "^5.46.0"
+  }
+}

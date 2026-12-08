@@ -27,8 +27,109 @@
   <meta name="twitter:image" content="https://ikanbakarsegarciomas.com/asset/ikan-gurame-bakar.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" as="image" href="asset/ikan_diganti.webp" imagesrcset="asset/ikan_diganti-800.webp 800w, asset/ikan_diganti.webp 1200w" imagesizes="100vw" fetchpriority="high" type="image/webp" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" /></noscript>
+
+  <!-- CSS kritis: token, reset, navbar, hero, platform, dan filter kategori.
+       Sisanya dimuat non-blocking dari styles.min.css. -->
+  <style>
+    :root{--color-white:#fff;--color-cream:#fdfbf7;--color-cream-2:#f7f3e9;--color-ink:#222;--color-muted:#7a756c;--color-line:#ece5d8;--color-primary:#c0392b;--color-primary-dark:#96281b;--color-ember:#d35400;--color-primary-soft:#fbe9e5;--color-dark-btn:#222;--shadow-card:0 4px 12px rgba(0,0,0,.05);--shadow-pop:0 18px 48px rgba(0,0,0,.16);--radius-sm:12px;--radius-md:16px;--radius-pill:999px;--font-main:'Kanit',system-ui,-apple-system,'Segoe UI',sans-serif;--container:1120px;--header-h:75px}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{margin:0;font-family:var(--font-main);font-weight:400;color:var(--color-ink);background:var(--color-cream);line-height:1.5;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}
+    button{font-family:inherit;cursor:pointer}
+    input,textarea{font-family:inherit}
+    a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid rgba(192,57,43,.55);outline-offset:2px}
+    .header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--color-line);transition:box-shadow .25s ease,background .25s ease}
+    .header--scrolled{background:rgba(255,255,255,.98);box-shadow:0 10px 26px rgba(46,18,8,.09)}
+    .header__inner{max-width:var(--container);margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+    .header__brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex-shrink:0}
+    .header__logo{width:54px;height:54px;flex-shrink:0;border-radius:50%;background:#fff;color:#fff;display:inline-flex;align-items:center;justify-content:center;line-height:1;overflow:hidden;box-shadow:0 4px 10px rgba(192,57,43,.3),0 0 0 3px rgba(255,255,255,.9),0 0 0 4px rgba(211,84,0,.18)}
+    .header__logo img{width:100%;height:100%;display:block;border-radius:50%}
+    .header__logo--sm{width:42px;height:42px}
+    .header__brand-text{display:flex;flex-direction:column;line-height:1.15}
+    .header__brand-name{font-weight:700;font-size:19px;letter-spacing:.2px}
+    .header__brand-sub{font-weight:300;font-size:12px;color:var(--color-muted)}
+    .search{position:relative;flex:1;display:flex;align-items:center}
+    .search__icon{position:absolute;left:14px;color:var(--color-muted);pointer-events:none}
+    .search__input{width:100%;border:1px solid var(--color-line);background:#fff;border-radius:var(--radius-pill);padding:11px 40px 11px 42px;font-size:14px;font-weight:300;color:var(--color-ink);outline:none;box-shadow:0 2px 8px rgba(46,18,8,.05);transition:border-color .2s ease,box-shadow .2s ease}
+    .search__input::placeholder{color:#aaa49a}
+    .search__input:focus{border-color:var(--color-primary);box-shadow:0 0 0 3px rgba(192,57,43,.14)}
+    .search__input::-webkit-search-cancel-button{display:none}
+    .search__clear{position:absolute;right:8px;width:26px;height:26px;border:none;border-radius:50%;background:var(--color-cream-2);color:var(--color-muted);display:inline-flex;align-items:center;justify-content:center}
+    .header__search-mobile{display:none}
+    .header__wa{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;background:var(--color-primary);color:#fff;text-decoration:none;border-radius:var(--radius-pill);padding:11px 18px;font-size:13.5px;font-weight:600;transition:background .2s ease,transform .15s ease}
+    .header__wa:hover{background:var(--color-primary-dark);transform:translateY(-1px)}
+    .header__wa svg{flex-shrink:0}
+    .header__cart{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--color-line);background:#fff;display:inline-flex;align-items:center;justify-content:center;color:var(--color-dark-btn);transition:transform .15s ease,border-color .2s ease}
+    .header__cart:hover{border-color:var(--color-primary);color:var(--color-primary);transform:translateY(-1px)}
+    .header__cart-badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 6px;border-radius:var(--radius-pill);background:var(--color-primary);color:#fff;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+    .main{max-width:var(--container);margin:0 auto;padding:20px 20px 8px}
+    .hero{position:relative;display:flex;align-items:stretch;min-height:470px;background-color:#2a1b12;border-radius:24px;box-shadow:0 10px 34px rgba(46,18,8,.18);overflow:hidden}
+    .hero__img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center right}
+    .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,16,11,.86) 0%,rgba(26,16,11,.66) 32%,rgba(26,16,11,.2) 60%,rgba(26,16,11,0) 100%);z-index:1}
+    .hero__content{position:relative;z-index:2;flex:1 1 62%;min-width:0;padding:48px 44px;display:flex;flex-direction:column;justify-content:center}
+    .hero__eyebrow{align-self:flex-start;margin:0 0 14px;font-size:11.5px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#f4b942}
+    .hero__title{margin:0;font-size:clamp(30px,4.8vw,48px);font-weight:700;line-height:1.08;letter-spacing:-.01em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+    .hero__title em{font-style:normal;color:#f4b942;display:block}
+    .hero__desc{margin:14px 0 0;font-size:15px;font-weight:300;color:rgba(255,255,255,.92);max-width:46ch;text-shadow:0 1px 10px rgba(0,0,0,.3)}
+    .hero__status{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:18px 0 0;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:var(--radius-pill);padding:7px 15px;font-size:13px;font-weight:500;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+    .hero__dot{width:9px;height:9px;border-radius:50%;background:#37c26f;flex-shrink:0;box-shadow:0 0 8px rgba(55,194,111,.9)}
+    .hero__status--closed{background:rgba(192,57,43,.28);border-color:rgba(240,150,140,.5);color:#ffd9d3}
+    .hero__status--closed .hero__dot{background:#f0857a;box-shadow:none}
+    .platform{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;margin-top:26px;background:var(--color-cream);border:1px solid var(--color-line);border-radius:var(--radius-md);padding:16px 22px}
+    .platform__text{margin:0;font-size:16.5px;font-weight:600;color:#33302a}
+    .platform__list{display:flex;flex-wrap:wrap;gap:9px;margin:0;padding:0;list-style:none}
+    .platform__badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--color-line);border-radius:var(--radius-pill);padding:10px 18px;font-size:15.5px;font-weight:700;white-space:nowrap;text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .2s ease,border-color .2s ease}
+    .platform__badge:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(46,18,8,.12);border-color:currentColor}
+    .platform__logo{flex-shrink:0;display:block;height:18px;width:auto}
+    .platform__badge--gofood{color:#ee2737}
+    .platform__badge--grab{color:#00b14f}
+    .platform__badge--shopee{color:#ee4d2d}
+    .category{position:sticky;top:var(--header-h,75px);z-index:30;background:var(--color-cream);padding:12px 0 6px}
+    .category__track{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+    .category__track::-webkit-scrollbar{display:none}
+    .chip{flex-shrink:0;border:1px solid var(--color-line);background:var(--color-white);color:var(--color-ink);border-radius:var(--radius-pill);padding:9px 18px;font-size:14px;font-weight:400;box-shadow:var(--shadow-card);transition:background .2s ease,color .2s ease,border-color .2s ease,transform .15s ease}
+    .chip:hover{border-color:var(--color-primary);transform:translateY(-1px)}
+    .chip--active{background:var(--color-dark-btn);border-color:var(--color-dark-btn);color:#fff}
+    @media (max-width:860px){
+      .hero{align-items:flex-end;min-height:440px}
+      .hero__img{object-position:68% center}
+      .hero::before{background:linear-gradient(180deg,rgba(26,16,11,0) 0%,rgba(26,16,11,.12) 28%,rgba(26,16,11,.7) 60%,rgba(26,16,11,.92) 100%)}
+      .hero__content{flex:1 1 100%;justify-content:flex-end;padding:28px 22px}
+    }
+    @media (max-width:720px){
+      :root{--header-h:118px}
+      .header__inner{flex-wrap:nowrap;padding:10px 14px;gap:10px}
+      .header__logo{width:42px;height:42px}
+      .header__brand{flex:1 1 auto;min-width:0;gap:8px}
+      .header__brand-text{min-width:0}
+      .header__brand-name{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .header__brand-sub{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .header__search{display:none}
+      .header__wa{display:none}
+      .header__cart{width:40px;height:40px;flex-shrink:0}
+      .header__cart svg{width:18px;height:18px}
+      .header__search-mobile{display:flex;padding:0 14px 10px}
+      .header__search-mobile .search__icon{left:12px;width:16px;height:16px}
+      .header__search-mobile .search__input{padding:7px 36px 7px 38px;font-size:16px;line-height:1.2;box-shadow:none}
+      .header__search-mobile .search__clear{right:6px;width:24px;height:24px}
+      .main{padding:14px 14px 6px}
+      .hero__content{padding:26px 20px}
+      .platform{justify-content:flex-start;padding:14px 16px}
+      .platform__text{flex:1 1 100%;font-size:15.5px}
+      .platform__badge{font-size:14.5px;padding:9px 16px}
+      .platform__logo{height:16px}
+    }
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important;animation-duration:.01ms!important}.hero__dot{animation:none!important}}
+  </style>
+
+  <link rel="preload" as="style" href="styles.min.css" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="styles.min.css" /></noscript>
+  <script src="app.min.js" defer></script>
   <link rel="icon" type="image/png" sizes="64x64" href="asset/favicon.png" />
   <link rel="apple-touch-icon" href="asset/apple-touch-icon.png" />
   <script type="application/ld+json">
@@ -94,7 +195,7 @@
     <div class="header__inner">
       <a class="header__brand" href="#heroSection" aria-label="Ikan Bakar Segar 99 beranda">
         <span class="header__logo" aria-hidden="true">
-          <img src="asset/logo-ikan-bakar.png" alt="Ikan Bakar Segar 99 logo" width="320" height="320" />
+          <img src="asset/logo-ikan-bakar.webp" alt="Ikan Bakar Segar 99 logo" width="42" height="42" decoding="async" />
         </span>
         <span class="header__brand-text">
           <span class="header__brand-name">Ikan Bakar Segar 99</span>
@@ -141,11 +242,12 @@
 
   <main class="main">
     <section class="hero" id="heroSection" aria-label="Tentang warung">
+      <img class="hero__img" src="asset/ikan_diganti.webp" srcset="asset/ikan_diganti-800.webp 800w, asset/ikan_diganti.webp 1200w" sizes="100vw" alt="Ikan bakar segar dibakar di atas api dengan bumbu rempah Nusantara" width="1200" height="509" fetchpriority="high" decoding="sync" />
       <div class="hero__content">
         <p class="hero__eyebrow">Ikan Bakar Dadakan &middot; Ciomas, Bogor</p>
         <h1 class="hero__title">Ikan Bakar &ldquo;Segar 99&rdquo; <em>Setiap Hari.</em></h1>
         <p class="hero__desc">Warung ikan bakar segar di Ciomas, Bogor. Dibakar di atas api dengan bumbu rempah khas Nusantara. Pilih gurame, mujaer, kakap, kerapu, bawal, kembung, kuwe, atau mujair favoritmu. Level pedas bebas request. Pesan via WhatsApp, GoFood, GrabFood, atau ShopeeFood.</p>
-        <p class="hero__status"><span class="hero__dot" aria-hidden="true"></span>Buka setiap hari &middot; 08.00-18.00 WIB</p>
+        <p class="hero__status" id="heroStatus"><span class="hero__dot" aria-hidden="true"></span>Buka setiap hari &middot; 08.00-18.00 WIB</p>
       </div>
     </section>
 
@@ -241,7 +343,7 @@
     <div class="footer__inner">
       <div class="footer__brand">
         <span class="header__logo header__logo--sm" aria-hidden="true">
-          <img src="asset/logo-ikan-bakar.png" alt="Ikan Bakar Segar Ciomas logo" width="320" height="320" />
+          <img src="asset/logo-ikan-bakar.webp" alt="Ikan Bakar Segar Ciomas logo" width="42" height="42" loading="lazy" decoding="async" />
         </span>
         <div>
           <p class="footer__name">Ikan Bakar Segar Ciomas</p>
@@ -255,7 +357,7 @@
   <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
     <div class="modal" id="modalSheet" role="dialog" aria-modal="true" aria-labelledby="modalName">
       <div class="modal__media">
-        <img class="modal__img" id="modalImg" src="" alt="" />
+        <img class="modal__img" id="modalImg" src="" alt="" width="450" height="600" decoding="async" />
         <button class="modal__close" id="modalClose" type="button" aria-label="Tutup detail produk">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
         </button>
@@ -302,8 +404,6 @@
   </div>
 
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
-
-  <script src="app.js"></script>
 </body>
 </html>
 
